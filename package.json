@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "OVERLOAD — Tactical Bluffing Card Game (2-6 Players)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

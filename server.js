@@ -315,8 +315,12 @@ wss.on('connection', (ws) => {
 });
 
 const port = Number(process.env.PORT || 8080);
-const host = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
+const host =
+  process.env.HOST ||
+  (process.env.K_SERVICE || process.env.RENDER || process.env.NODE_ENV === 'production'
+    ? '0.0.0.0'
+    : '127.0.0.1');
 
 server.listen(port, host, () => {
-  console.log(`OVERLOAD server running at http://localhost:${port}`);
+  console.log(`OVERLOAD server running at http://${host === '0.0.0.0' ? 'localhost' : host}:${port}`);
 });
